@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigerian Exam Quiz - WAEC & JAMB</title>
+    <link rel="stylesheet" href="style.css"></link>
+        <script src ="script.js"></script> 
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Nigerian Exam Quiz</h1>
+            <p>WAEC & JAMB Practice Questions</p>
+        </div>
+
+        <div class="content">
+            <!-- Home Page -->
+            <div id="homePage" class="page active">
+                <h2 style="text-align: center; color: #333; margin-bottom: 10px;">Choose Your Exam</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 30px;">Select an exam type to begin your practice session</p>
+                <div class="exam-cards">
+                    <div class="exam-card waec-card" onclick="showSubjects('WAEC')">
+                        <h2>WAEC</h2>
+                        <p>West African Examinations Council</p>
+                        <p>⏱️ 30 minutes per subject</p>
+                    </div>
+                    <div class="exam-card jamb-card" onclick="showSubjects('JAMB')">
+                        <h2>JAMB</h2>
+                        <p>Joint Admissions and Matriculation Board</p>
+                        <p>⏱️ 40 minutes per subject</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Selection Page -->
+            <div id="subjectPage" class="page">
+                <button class="back-btn" onclick="showPage('homePage')">← Back to Exams</button>
+                <h2 style="text-align: center; color: #333; margin-bottom: 10px;">Select a Subject</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;" id="examType"></p>
+                <div class="subject-grid" id="subjectGrid"></div>
+            </div>
+
+            <!-- Quiz Page -->
+            <div id="quizPage" class="page">
+                <div class="timer-bar">
+                    <div>
+                        <strong>Question <span id="currentQ">1</span> of <span id="totalQ">5</span></strong>
+                    </div>
+                    <div class="timer">⏱️ <span id="timer">00:00</span></div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-number" id="questionNumber">Question 1</div>
+                    <div class="question-text" id="questionText"></div>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+                    <button class="btn btn-success" id="submitBtn" onclick="submitQuiz()" style="display: none;">Submit Quiz</button>
+                </div>
+            </div>
+
+            <!-- Results Page -->
+            <div id="resultsPage" class="page">
+                <div class="results-container">
+                    <h2 style="color: #333; margin-bottom: 20px;">Quiz Completed! 🎉</h2>
+                    <div class="score-circle" id="scoreCircle">0%</div>
+                    <h3 style="color: #666; margin-bottom: 30px;">Your Score: <span id="scoreText"></span></h3>
+                    
+                    <div class="results-details" id="resultsDetails"></div>
+                    
+                    <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+                        <button class="btn btn-primary" onclick="showPage('homePage')">Back to Home</button>
+                        <button class="btn btn-secondary" onclick="retakeQuiz()">Retake Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
